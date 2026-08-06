@@ -1,285 +1,896 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Image Alchemy - Advanced Search App</title>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Image Alchemy - Home</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "error": "#ba1a1a",
+                      "surface-container": "#e5eeff",
+                      "on-tertiary-container": "#ff7b79",
+                      "secondary-fixed-dim": "#c4c7c9",
+                      "secondary-container": "#e0e3e5",
+                      "surface-bright": "#f8f9ff",
+                      "on-tertiary": "#ffffff",
+                      "inverse-on-surface": "#eaf1ff",
+                      "on-error": "#ffffff",
+                      "inverse-surface": "#213145",
+                      "on-surface": "#0b1c30",
+                      "on-background": "#0b1c30",
+                      "on-primary-container": "#9c9af4",
+                      "tertiary-container": "#790314",
+                      "outline": "#777682",
+                      "secondary-fixed": "#e0e3e5",
+                      "inverse-primary": "#c3c0ff",
+                      "background": "#f8f9ff",
+                      "surface": "#f8f9ff",
+                      "on-secondary-container": "#626567",
+                      "on-primary": "#ffffff",
+                      "surface-container-highest": "#d3e4fe",
+                      "tertiary-fixed": "#ffdad8",
+                      "primary": "#1a146b",
+                      "tertiary": "#510009",
+                      "on-primary-fixed": "#100563",
+                      "on-secondary": "#ffffff",
+                      "error-container": "#ffdad6",
+                      "surface-variant": "#d3e4fe",
+                      "tertiary-fixed-dim": "#ffb3b0",
+                      "on-primary-fixed-variant": "#3e3c8f",
+                      "on-error-container": "#93000a",
+                      "outline-variant": "#c8c5d3",
+                      "surface-dim": "#cbdbf5",
+                      "surface-container-low": "#eff4ff",
+                      "surface-tint": "#5654a8",
+                      "primary-container": "#312e81",
+                      "on-tertiary-fixed-variant": "#8c1520",
+                      "secondary": "#5c5f61",
+                      "surface-container-lowest": "#ffffff",
+                      "on-secondary-fixed-variant": "#444749",
+                      "primary-fixed": "#e2dfff",
+                      "on-secondary-fixed": "#191c1e",
+                      "surface-container-high": "#dce9ff",
+                      "primary-fixed-dim": "#c3c0ff",
+                      "on-tertiary-fixed": "#410006",
+                      "on-surface-variant": "#474651"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "base": "8px",
+                      "gutter": "24px",
+                      "container-max": "1440px",
+                      "margin-mobile": "16px",
+                      "margin-desktop": "48px"
+              },
+              "fontFamily": {
+                      "label-md": ["Inter"],
+                      "label-sm": ["Inter"],
+                      "body-md": ["Inter"],
+                      "display-lg": ["Inter"],
+                      "headline-lg-mobile": ["Inter"],
+                      "headline-lg": ["Inter"],
+                      "headline-md": ["Inter"],
+                      "body-lg": ["Inter"]
+              },
+              "fontSize": {
+                      "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                      "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+              }
+            }
+          }
+        }
+    </script>
 <style>
-@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap");
-*{box-sizing:border-box;font-family:'Poppins',sans-serif;}
-body{margin:0;background:#f6f6f9;color:#333;}
-header{text-align:center;padding:30px 10px;background:linear-gradient(135deg,#4e54c8,#8f94fb);color:#fff;position:relative;}
-header h1{font-size:2rem;margin-bottom:10px;}
-header p{font-size:0.9rem;opacity:0.8;}
-.top-btn{position:absolute;top:15px;right:20px;background:#fff;color:#4e54c8;border:none;padding:10px 20px;border-radius:25px;cursor:pointer;font-weight:600;transition:.3s;}
-.top-btn:hover{background:#4e54c8;color:#fff;}
-#logoutBtn{display:none;}
-.user-info{margin-top:10px;font-size:0.9rem;}
-.login-popup{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.6);justify-content:center;align-items:center;z-index:1000;}
-.login-box{background:#fff;padding:30px;border-radius:15px;text-align:center;width:90%;max-width:350px;box-shadow:0 4px 20px rgba(0,0,0,.2);}
-.login-box h2{margin-bottom:20px;color:#4e54c8;}
-.login-box input{width:90%;padding:10px;margin:10px 0;border-radius:25px;border:1px solid #ccc;outline:none;text-align:center;}
-.login-box button{margin-top:10px;background:#4e54c8;color:#fff;border:none;padding:10px 25px;border-radius:25px;cursor:pointer;font-weight:600;}
-.login-box button:hover{background:#6c72f5;}
-.slideshow{position:relative;width:100%;max-width:1000px;height:400px;margin:20px auto;overflow:hidden;border-radius:15px;box-shadow:0 4px 20px rgba(0,0,0,.15);}
-.slideshow img{position:absolute;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s ease-in-out;}
-.slideshow img.active{opacity:1;}
-.slide-btn{position:absolute;top:50%;transform:translateY(-50%);background:rgba(0,0,0,.4);color:#fff;border:none;padding:10px 15px;border-radius:50%;cursor:pointer;font-size:18px;}
-.prev-btn{left:10px;}
-.next-btn{right:10px;}
-.search-bar{display:flex;justify-content:center;margin-top:15px;}
-.search-bar input{width:60%;max-width:500px;padding:12px 20px;border-radius:30px;border:none;outline:none;font-size:1rem;box-shadow:0 4px 8px rgba(0,0,0,.1);}
-.search-bar button{margin-left:10px;padding:12px 20px;border:none;background:#fff;border-radius:25px;cursor:pointer;font-weight:600;color:#4e54c8;transition:.3s;}
-.search-bar button:hover{background:#4e54c8;color:#fff;}
-#gallery{column-count:4;column-gap:15px;padding:20px;max-width:1300px;margin:auto;}
-@media(max-width:1000px){#gallery{column-count:3;}}
-@media(max-width:700px){#gallery{column-count:2;}}
-@media(max-width:480px){#gallery{column-count:1;}}
-.photo{position:relative;margin-bottom:15px;border-radius:10px;overflow:hidden;cursor:zoom-in;}
-.photo img{width:100%;display:block;border-radius:10px;transition:transform .3s ease;}
-.photo:hover img{transform:scale(1.05);}
-.photo-info{position:absolute;bottom:0;left:0;right:0;padding:10px;background:linear-gradient(transparent,rgba(0,0,0,.7));color:#fff;display:flex;justify-content:space-between;align-items:center;font-size:.8rem;gap:10px;flex-wrap:wrap;}
-.photo-info button{background:rgba(255,255,255,.2);border:none;padding:5px 10px;border-radius:5px;color:#fff;cursor:pointer;}
-.photo-info button:hover{background:rgba(255,255,255,.4);}
-.load-more{display:none;margin:20px auto;padding:12px 25px;border-radius:25px;background:#4e54c8;color:#fff;border:none;cursor:pointer;font-weight:500;}
-.loading{text-align:center;font-size:1rem;margin-top:15px;color:#4e54c8;}
-footer{text-align:center;padding:20px;font-size:.8rem;color:#555;}
-</style>
+        .ambient-shadow-base { box-shadow: none; }
+        .ambient-shadow-card { box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04); }
+        .ambient-shadow-focus { box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08); }
+        
+        .masonry-grid {
+            column-count: 1;
+            column-gap: 24px;
+        }
+        @media (min-width: 768px) { .masonry-grid { column-count: 2; } }
+        @media (min-width: 1024px) { .masonry-grid { column-count: 3; } }
+        
+        .masonry-item {
+            break-inside: avoid;
+            margin-bottom: 24px;
+        }
+        
+        .image-card-overlay {
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .image-card:hover .image-card-overlay {
+            opacity: 1;
+        }
+        .image-card img {
+            transition: transform 0.5s ease;
+        }
+        .image-card:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Scroll Reveal Animations */
+        .reveal-item {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+            will-change: opacity, transform;
+        }
+        .reveal-item.reveal-active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        @media (prefers-reduced-motion: reduce) {
+            .reveal-item {
+                opacity: 1 !important;
+                transform: none !important;
+                transition: none !important;
+            }
+        }
+        
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 100;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.4);
+        }
+        .modal-content {
+            background-color: #fefefe;
+            margin: 15% auto;
+            padding: 20px;
+            border: 1px solid #888;
+            width: 80%;
+            max-width: 400px;
+            border-radius: 8px;
+        }
+        
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background-color: #1a146b;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.3s, transform 0.3s;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+    </style>
 </head>
-<body>
-<header>
-  <button class="top-btn" id="loginBtn">Login</button>
-  <button class="top-btn" id="logoutBtn">Logout</button>
-  <h1>Image Alchemy</h1>
-  <p>Search and explore millions of photos from Unsplash</p>
-  <div class="search-bar">
-    <input type="text" id="searchInput" placeholder="Search for photos..." />
-    <button id="searchBtn">Search</button>
-  </div>
-  <div class="user-info" id="userInfo"></div>
-</header>
-
-<div class="login-popup" id="loginPopup">
-  <div class="login-box">
-    <h2>User Login</h2>
-    <input type="text" id="username" placeholder="Enter Username" />
-    <input type="password" id="password" placeholder="Enter Password" />
-    <button id="submitLogin">Login</button>
-  </div>
+<body class="bg-surface text-on-surface font-body-md antialiased min-h-screen flex flex-col pt-[72px]">
+<!-- TopNavBar -->
+<nav class="fixed top-0 left-0 w-full z-50 h-[72px] flex items-center px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto bg-transparent border-b border-transparent shadow-none transition-all duration-300 ease-in-out" id="main-nav">
+<div class="flex items-center justify-between w-full">
+<a class="font-headline-md text-headline-md font-bold text-primary flex items-center gap-2" href="#" id="home-link">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">camera</span>
+                Image Alchemy
+            </a>
+<div class="hidden md:flex items-center gap-gutter">
+<a class="nav-link font-label-md text-label-md text-primary border-b-2 border-primary pb-1" href="#" id="explore-tab">Explore</a>
+<a class="nav-link font-label-md text-label-md text-secondary hover:text-primary transition-colors duration-200 ease-in-out hover:bg-surface-container-low px-3 py-2 rounded-md" href="#" id="favorites-tab">Favorites</a>
+<a class="nav-link font-label-md text-label-md text-secondary hover:text-primary transition-colors duration-200 ease-in-out hover:bg-surface-container-low px-3 py-2 rounded-md" href="#" id="history-tab">History</a>
 </div>
-
-<section class="slideshow" id="slideshow">
-  <button class="slide-btn prev-btn" id="prevBtn">❮</button>
-  <button class="slide-btn next-btn" id="nextBtn">❯</button>
+<div class="flex items-center gap-4">
+<button class="hidden md:flex font-label-md text-label-md text-primary border-1.5 border-primary bg-transparent px-4 py-2 rounded-lg hover:bg-primary-fixed-dim transition-colors" id="profile-btn" style="display:none;">Profile</button>
+<button class="font-label-md text-label-md bg-primary text-on-primary px-6 py-2 rounded-lg hover:bg-primary-container transition-colors shadow-sm" id="login-btn">Login</button>
+<button class="font-label-md text-label-md bg-outline text-white px-6 py-2 rounded-lg hover:bg-outline-variant transition-colors shadow-sm" id="logout-btn" style="display:none;">Logout</button>
+</div>
+</div>
+</nav>
+<!-- Login Modal -->
+<div class="modal" id="loginModal">
+<div class="modal-content shadow-lg flex flex-col items-center">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-4">Login</h2>
+<input class="w-full h-[48px] px-4 mb-4 bg-surface-container-lowest border border-outline-variant/50 rounded-lg focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none" id="emailInput" placeholder="Enter your email" type="email"/>
+<button class="w-full font-label-md text-label-md bg-primary text-on-primary px-6 py-3 rounded-lg hover:bg-primary-container transition-colors shadow-sm" id="submitLoginBtn">Submit</button>
+<p class="text-error font-label-sm mt-2 hidden" id="loginErrorMsg">Please enter a valid email.</p>
+</div>
+</div>
+<main class="flex-grow w-full max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-12 md:py-24">
+<!-- Hero Section -->
+<section class="relative flex flex-col items-center justify-center text-center mb-24 max-w-4xl mx-auto min-h-[400px]" id="hero-section">
+<div class="absolute inset-0 z-0 opacity-40 pointer-events-none flex items-center justify-center" id="animation-container"></div>
+<div class="relative z-10 w-full max-w-3xl mx-auto flex flex-col items-center" id="hero-content">
+<h1 class="font-display-lg text-display-lg text-on-surface mb-6 hidden md:block">Discover the Art of Imagery</h1>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-4 md:hidden">Discover the Art of Imagery</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-12">Access millions of high-quality photos from the world's most generous community of photographers.</p>
+<div class="w-full relative ambient-shadow-focus rounded-xl flex gap-2">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-secondary z-10">search</span>
+<input class="w-full h-[56px] pl-12 pr-4 bg-surface-container-lowest border border-outline-variant/50 rounded-xl focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all font-body-md text-on-surface placeholder:text-secondary outline-none relative z-10 shadow-lg" id="searchInput" placeholder="Search for high-resolution images... (Login required)" type="text"/>
+<button class="font-label-md bg-primary text-white px-6 rounded-xl shadow-lg hover:bg-primary-container transition-colors flex-shrink-0 disabled:opacity-70" id="searchBtn">Search</button>
+</div>
+</div>
 </section>
-
-<section id="gallery"></section>
-<div class="loading" id="loadingMsg"></div>
-<button class="load-more" id="loadMoreBtn">Show More</button>
-<footer>Built by Image Alchemy | Powered by Unsplash API</footer>
-
-<script>
-const accessKey="kpTk6w_8M5_rfyvKdNgEyzkZTQEEkzvdOMFsk9Ti2c0";
-
-const loginBtn=document.getElementById("loginBtn");
-const logoutBtn=document.getElementById("logoutBtn");
-const loginPopup=document.getElementById("loginPopup");
-const submitLogin=document.getElementById("submitLogin");
-const userInfo=document.getElementById("userInfo");
-const usernameInput=document.getElementById("username");
-const passwordInput=document.getElementById("password");
-
-let loggedIn=false;
-let searchCount=0;
-
-// === LOGIN / LOGOUT ===
-loginBtn.addEventListener("click",()=>{loginPopup.style.display="flex";});
-submitLogin.addEventListener("click",()=>{
-  const username=usernameInput.value.trim();
-  const password=passwordInput.value.trim();
-  if(!username||!password){alert("Please enter username and password!");return;}
-  loggedIn=true;
-  loginPopup.style.display="none";
-  loginBtn.style.display="none";
-  logoutBtn.style.display="block";
-  getLocation(username);
-});
-logoutBtn.addEventListener("click",()=>{
-  loggedIn=false;
-  searchCount=0;
-  userInfo.textContent="";
-  logoutBtn.style.display="none";
-  loginBtn.style.display="block";
-  searchInput.value="";
-  gallery.innerHTML="";
-  slideshow.style.display="block"; // show slideshow again on logout
-  alert("You have successfully logged out!");
-});
-
-async function getLocation(username){
-  if(!navigator.geolocation){
-    userInfo.textContent=`Welcome ${username}! (Location not supported)`;
-    return;
-  }
-  navigator.geolocation.getCurrentPosition(async pos=>{
-    const {latitude,longitude}=pos.coords;
-    try{
-      const res=await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${latitude}&lon=${longitude}`);
-      const data=await res.json();
-      const city=data.address.city||data.address.town||data.address.village||"Unknown area";
-      const country=data.address.country||"";
-      userInfo.textContent=`👋 Welcome ${username}! 📍 You’re in ${city}, ${country}`;
-    }catch{
-      userInfo.textContent=`👋 Welcome ${username}! (Couldn’t fetch location)`;
-    }
-  },()=>{userInfo.textContent=`👋 Welcome ${username}! (Location denied)`;});
-}
-
-// === SLIDESHOW ===
-const slideshow=document.getElementById("slideshow");
-const prevBtn=document.getElementById("prevBtn");
-const nextBtn=document.getElementById("nextBtn");
-let slideImages=[],slideIndex=0;
-
-async function loadSlideshowImages(){
-  const url=`https://api.unsplash.com/photos/random?count=5&client_id=${accessKey}`;
-  try{
-    const res=await fetch(url);
-    const data=await res.json();
-    slideImages=data.map(img=>img.urls.regular);
-    renderSlideshow();
-  }catch(e){console.error("Failed to load slideshow",e);}
-}
-function renderSlideshow(){
-  slideshow.querySelectorAll("img").forEach(img=>img.remove());
-  slideImages.forEach((src,i)=>{
-    const img=document.createElement("img");
-    img.src=src;
-    if(i===0)img.classList.add("active");
-    slideshow.appendChild(img);
-  });
-  startSlideshow();
-}
-function startSlideshow(){
-  const imgs=slideshow.querySelectorAll("img");
-  if(imgs.length===0)return;
-  setInterval(()=>{
-    imgs[slideIndex].classList.remove("active");
-    slideIndex=(slideIndex+1)%imgs.length;
-    imgs[slideIndex].classList.add("active");
-  },4000);
-}
-prevBtn.addEventListener("click",()=>changeSlide(-1));
-nextBtn.addEventListener("click",()=>changeSlide(1));
-function changeSlide(dir){
-  const imgs=slideshow.querySelectorAll("img");
-  if(imgs.length===0)return;
-  imgs[slideIndex].classList.remove("active");
-  slideIndex=(slideIndex+dir+imgs.length)%imgs.length;
-  imgs[slideIndex].classList.add("active");
-}
-
-// === IMAGE SEARCH ===
-const gallery=document.getElementById("gallery");
-const searchInput=document.getElementById("searchInput");
-const searchBtn=document.getElementById("searchBtn");
-const loadMoreBtn=document.getElementById("loadMoreBtn");
-const loadingMsg=document.getElementById("loadingMsg");
-let currentQuery="",currentPage=1;
-
-async function searchImages(query,page=1){
-  const endpoint=`https://api.unsplash.com/search/photos?page=${page}&query=${encodeURIComponent(query)}&per_page=20&client_id=${accessKey}`;
-  try{
-    loadingMsg.textContent="Loading...";
-    const res=await fetch(endpoint);
-    const data=await res.json();
-    loadingMsg.textContent="";
-    return data.results;
-  }catch{
-    loadingMsg.textContent="Error loading images 😢";
-    return[];
-  }
-}
-function renderImages(images,append=false){
-  if(!append)gallery.innerHTML="";
-  if(images.length===0){
-    gallery.innerHTML="<p style='text-align:center;color:#777;'>No results found.</p>";
-    loadMoreBtn.style.display="none";
-    return;
-  }
-  images.forEach(img=>{
-    const div=document.createElement("div");
-    div.className="photo";
-    div.innerHTML=`
-      <img src="${img.urls.small}" alt="${img.alt_description||"photo"}" loading="lazy">
-      <div class="photo-info">
-        <span>${img.user.name}</span>
-        <div>
-          <button onclick="window.open('${img.links.html}','_blank')">View</button>
-          <button onclick="downloadImage('${img.urls.full}')">Download</button>
+<!-- View Title (Hidden by default, used for Favorites/History) -->
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-8 hidden" id="view-title">Favorites</h2>
+<!-- Gallery Section -->
+<section class="masonry-grid w-full" id="galleryContainer">
+<!-- Initial static content will be here until search -->
+</section>
+<!-- Load More -->
+<div class="mt-16 flex justify-center w-full" id="loadMoreContainer" style="display:none;">
+<button class="font-label-md text-label-md text-primary bg-surface-container border border-outline-variant/30 px-8 py-3 rounded-full hover:bg-surface-container-highest hover:ambient-shadow-card transition-all flex items-center gap-2 disabled:opacity-70" id="loadMoreBtn">
+                Load More Content
+                <span class="material-symbols-outlined text-[20px]">expand_more</span>
+</button>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full py-12 px-margin-mobile md:px-margin-desktop flex flex-col md:flex-row justify-between items-center gap-base bg-surface-bright border-t border-outline-variant/20 max-w-container-max mx-auto mt-auto">
+<div class="font-headline-md text-headline-md text-on-surface font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">camera</span>
+            Image Alchemy
         </div>
-      </div>`;
-    gallery.appendChild(div);
-  });
-  loadMoreBtn.style.display="block";
-}
+<div class="flex flex-wrap justify-center gap-6 my-4 md:my-0">
+<a class="font-body-md text-body-md text-secondary hover:text-primary hover:underline transition-all" href="#">About</a>
+<a class="font-body-md text-body-md text-secondary hover:text-primary hover:underline transition-all" href="#">Privacy Policy</a>
+<a class="font-body-md text-body-md text-secondary hover:text-primary hover:underline transition-all" href="#">Terms of Service</a>
+<a class="font-body-md text-body-md text-secondary hover:text-primary hover:underline transition-all" href="#">API</a>
+<a class="font-body-md text-body-md text-secondary hover:text-primary hover:underline transition-all" href="#">Help Center</a>
+</div>
+<div class="font-body-md text-body-md text-secondary">
+            © 2024 Image Alchemy. All rights reserved.
+        </div>
+</footer>
+<!-- Toast Notification Element -->
+<div class="toast" id="toast">
+<span class="material-symbols-outlined" id="toast-icon">info</span>
+<span id="toast-message">Message</span>
+</div>
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        // Sticky Header Transition
+        const nav = document.getElementById('main-nav');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 10) {
+                nav.classList.add('bg-surface/80', 'backdrop-blur-xl', 'border-outline-variant/30', 'shadow-sm');
+                nav.classList.remove('bg-transparent', 'border-transparent', 'shadow-none');
+            } else {
+                nav.classList.remove('bg-surface/80', 'backdrop-blur-xl', 'border-outline-variant/30', 'shadow-sm');
+                nav.classList.add('bg-transparent', 'border-transparent', 'shadow-none');
+            }
+        });
 
-async function downloadImage(url){
-  try{
-    const res=await fetch(url);
-    const blob=await res.blob();
-    const a=document.createElement("a");
-    a.href=URL.createObjectURL(blob);
-    a.download="image.jpg";
-    a.click();
-  }catch{alert("Failed to download image.");}
-}
+        // Reduced Motion Check
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-searchBtn.addEventListener("click",handleSearch);
-searchInput.addEventListener("keypress",e=>{if(e.key==="Enter")handleSearch();});
+        // Parallax Effect for Hero
+        const heroContent = document.getElementById('hero-content');
+        const animationContainer = document.getElementById('animation-container');
+        
+        if (!prefersReducedMotion) {
+            window.addEventListener('scroll', () => {
+                const scrollY = window.scrollY;
+                if (scrollY < 800) { // Optimize by only applying when in view
+                    if (heroContent) heroContent.style.transform = `translateY(${scrollY * 0.25}px)`;
+                    if (animationContainer) animationContainer.style.transform = `translateY(${scrollY * 0.4}px)`;
+                }
+            });
+        }
 
-// === Show slideshow again if input is cleared ===
-searchInput.addEventListener("input",()=>{
-  if(searchInput.value.trim()===""){
-    gallery.innerHTML="";
-    loadMoreBtn.style.display="none";
-    slideshow.style.display="block";
-  }
-});
+        // Intersection Observer for Scroll Reveal
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+        
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('reveal-active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
 
-loadMoreBtn.addEventListener("click",loadMore);
+        function observeRevealItems() {
+            document.querySelectorAll('.reveal-item').forEach(item => {
+                observer.observe(item);
+            });
+        }
+        observeRevealItems();
 
-async function handleSearch(){
-  const query=searchInput.value.trim();
-  if(!query){
-    slideshow.style.display="block";
-    gallery.innerHTML="";
-    return;
-  }
-  // hide slideshow when searching
-  slideshow.style.display="none";
-  
-  if(!loggedIn){
-    if(searchCount>=3){
-      alert("You have reached the free search limit! Please log in to continue.");
-      loginPopup.style.display="flex";
-      return;
-    }
-    searchCount++;
-  }
-  currentQuery=query;currentPage=1;
-  const results=await searchImages(query);
-  renderImages(results);
-}
+        // Three.js Animation
+        const container = document.getElementById('animation-container');
+        if(container) {
+            const scene = new THREE.Scene();
+            const containerWidth = container.clientWidth || window.innerWidth;
+            const containerHeight = container.clientHeight || window.innerHeight;
+            const camera = new THREE.PerspectiveCamera(75, containerWidth / containerHeight, 0.1, 1000);
+            const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+            renderer.setSize(containerWidth, containerHeight);
+            renderer.setPixelRatio(window.devicePixelRatio);
+            container.appendChild(renderer.domElement);
 
-async function loadMore(){
-  currentPage++;
-  const results=await searchImages(currentQuery,currentPage);
-  renderImages(results,true);
-}
+            // Abstract 3D "Alchemy" geometry
+            const geometry = new THREE.IcosahedronGeometry(2, 1);
+            const material = new THREE.MeshPhongMaterial({
+              color: 0x4f46e5,
+              wireframe: true,
+              emissive: 0x312e81,
+              emissiveIntensity: 0.5,
+              shininess: 100
+            });
+            const shape = new THREE.Mesh(geometry, material);
+            scene.add(shape);
 
-loadSlideshowImages();
+            // Core glowing sphere
+            const coreGeom = new THREE.SphereGeometry(0.8, 32, 32);
+            const coreMat = new THREE.MeshPhongMaterial({
+              color: 0x818cf8,
+              emissive: 0x818cf8,
+              emissiveIntensity: 1
+            });
+            const core = new THREE.Mesh(coreGeom, coreMat);
+            scene.add(core);
+
+            // Lights
+            const light1 = new THREE.PointLight(0xffffff, 1, 100);
+            light1.position.set(10, 10, 10);
+            scene.add(light1);
+
+            const light2 = new THREE.AmbientLight(0x404040); 
+            scene.add(light2);
+
+            camera.position.z = 5;
+
+            function animate() {
+              requestAnimationFrame(animate);
+              
+              if (!prefersReducedMotion) {
+                  shape.rotation.x += 0.005;
+                  shape.rotation.y += 0.005;
+                  core.scale.set(
+                    1 + Math.sin(Date.now() * 0.002) * 0.1,
+                    1 + Math.sin(Date.now() * 0.002) * 0.1,
+                    1 + Math.sin(Date.now() * 0.002) * 0.1
+                  );
+              }
+              
+              renderer.render(scene, camera);
+            }
+
+            window.addEventListener('resize', () => {
+              const w = container.clientWidth || window.innerWidth;
+              const h = container.clientHeight || window.innerHeight;
+              renderer.setSize(w, h);
+              camera.aspect = w / h;
+              camera.updateProjectionMatrix();
+            });
+
+            animate();
+        }
+
+        // --- App Logic ---
+        const UNSPLASH_ACCESS_KEY = 'kpTk6w_8M5_rfyvKdNgEyzkZTQEEkzvdOMFsk9Ti2c0';
+        let isLoggedIn = false;
+        let currentPage = 1;
+        let currentQuery = '';
+        let favorites = JSON.parse(localStorage.getItem('imageAlchemyFavorites')) || [];
+        let currentView = 'explore'; // explore, favorites, history
+
+        const loginBtn = document.getElementById('login-btn');
+        const logoutBtn = document.getElementById('logout-btn');
+        const profileBtn = document.getElementById('profile-btn');
+        const loginModal = document.getElementById('loginModal');
+        const submitLoginBtn = document.getElementById('submitLoginBtn');
+        const emailInput = document.getElementById('emailInput');
+        const loginErrorMsg = document.getElementById('loginErrorMsg');
+        const searchInput = document.getElementById('searchInput');
+        const searchBtn = document.getElementById('searchBtn');
+        const galleryContainer = document.getElementById('galleryContainer');
+        const loadMoreContainer = document.getElementById('loadMoreContainer');
+        const loadMoreBtn = document.getElementById('loadMoreBtn');
+        const heroSection = document.getElementById('hero-section');
+        const viewTitle = document.getElementById('view-title');
+        const toast = document.getElementById('toast');
+        const toastMessage = document.getElementById('toast-message');
+        const toastIcon = document.getElementById('toast-icon');
+
+        // Navigation Tabs
+        const exploreTab = document.getElementById('explore-tab');
+        const favoritesTab = document.getElementById('favorites-tab');
+        const historyTab = document.getElementById('history-tab');
+        const homeLink = document.getElementById('home-link');
+        
+        function updateNavTabs(activeTabId) {
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('text-primary', 'border-b-2', 'border-primary', 'pb-1');
+                link.classList.add('text-secondary', 'hover:text-primary', 'hover:bg-surface-container-low', 'px-3', 'py-2', 'rounded-md');
+            });
+            const activeTab = document.getElementById(activeTabId);
+            if(activeTab) {
+                activeTab.classList.add('text-primary', 'border-b-2', 'border-primary', 'pb-1');
+                activeTab.classList.remove('text-secondary', 'hover:text-primary', 'hover:bg-surface-container-low', 'px-3', 'py-2', 'rounded-md');
+            }
+        }
+
+        exploreTab.addEventListener('click', (e) => {
+            e.preventDefault();
+            currentView = 'explore';
+            updateNavTabs('explore-tab');
+            heroSection.style.display = 'flex';
+            viewTitle.style.display = 'none';
+            if(currentQuery) {
+                // If there was a previous search, just re-render or trigger search quietly
+                // For robustness, if we want to restore previous search, we could just show the gallery
+                // But for now, we'll re-trigger search to ensure fresh results or consistency
+                searchBtn.click();
+            } else {
+                renderInitialStaticContent();
+            }
+        });
+
+        homeLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            exploreTab.click();
+        });
+
+        favoritesTab.addEventListener('click', (e) => {
+            e.preventDefault();
+            if(!isLoggedIn) {
+                showToast('Please login to view favorites', 'error');
+                loginModal.style.display = 'block';
+                return;
+            }
+            currentView = 'favorites';
+            updateNavTabs('favorites-tab');
+            heroSection.style.display = 'none';
+            viewTitle.textContent = 'Favorites';
+            viewTitle.style.display = 'block';
+            loadMoreContainer.style.display = 'none';
+            renderFavorites();
+        });
+        
+        historyTab.addEventListener('click', (e) => {
+            e.preventDefault();
+            if(!isLoggedIn) {
+                showToast('Please login to view history', 'error');
+                loginModal.style.display = 'block';
+                return;
+            }
+            currentView = 'history';
+            updateNavTabs('history-tab');
+            heroSection.style.display = 'none';
+            viewTitle.textContent = 'History';
+            viewTitle.style.display = 'block';
+            loadMoreContainer.style.display = 'none';
+            galleryContainer.innerHTML = '<p class="text-center w-full col-span-full">Search history will appear here.</p>';
+        });
+
+        // Toast Helper
+        function showToast(message, type = 'info') {
+            toastMessage.textContent = message;
+            toastIcon.textContent = type === 'success' ? 'check_circle' : type === 'error' ? 'error' : 'info';
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Initial Static Content (matching the original HTML)
+        function renderInitialStaticContent() {
+            galleryContainer.innerHTML = `
+            <!-- Image Card 1 -->
+            <div class="masonry-item reveal-item reveal-active">
+            <div class="image-card relative rounded-xl overflow-hidden ambient-shadow-card bg-surface-container-low group cursor-pointer border border-outline-variant/10">
+            <img class="w-full h-auto object-cover block" data-alt="A sweeping landscape shot of misty mountains at dawn. The light is soft and diffused, creating a serene and melancholic mood. The color palette is composed of cool blues and greens with subtle hints of warm peach from the rising sun. Shot in a high-end editorial style suitable for a premium gallery." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAAz9ek8TnA8CPAiraxKFXC4v9hyrTGVD9pKSYrxhoKcijnmPDgiyj3rBUDRUEVxxf4JyGguohiOAyPASi1UHQALExy-LrWFFBh3Dnu75WsOt6bhyBES5K71_M97jdCjBGDXfXlzPMMKvBu72HL9qy-TSP4mKRIFV3FDNBIbkAJnTwbvV3qROJ_FPxNtd4R0p12D4bskM_SQpLi31TNa1u-i12ZJzPU1RgdtJgSrTnQA0Dkj7ba1O-NPQ"/>
+            <div class="image-card-overlay absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent flex flex-col justify-end p-4">
+            <div class="flex items-center justify-between">
+            <span class="font-label-md text-label-md text-white font-medium drop-shadow-md">Elena Rostova</span>
+            <div class="flex gap-2">
+            <button class="w-10 h-10 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-white hover:bg-white hover:text-primary transition-colors static-action-btn">
+            <span class="material-symbols-outlined text-[20px]">favorite</span>
+            </button>
+            <button class="w-10 h-10 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-white hover:bg-white hover:text-primary transition-colors static-action-btn">
+            <span class="material-symbols-outlined text-[20px]">download</span>
+            </button>
+            </div>
+            </div>
+            </div>
+            </div>
+            </div>
+            <!-- Image Card 2 -->
+            <div class="masonry-item reveal-item reveal-active">
+            <div class="image-card relative rounded-xl overflow-hidden ambient-shadow-card bg-surface-container-low group cursor-pointer border border-outline-variant/10">
+            <img class="w-full h-[400px] object-cover block" data-alt="A macro shot of a solitary dewdrop on a vibrant green leaf, reflecting the morning light. The background is beautifully blurred (bokeh effect), emphasizing the sharpness and clarity of the water droplet. The lighting is bright and clean, fitting a modern light-mode design language with a focus on pristine nature details." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCqp_Jc4xLNNnRruVQDN15ijHScm0Zx4K8VbDTlaffOreVttm4Qgp3SjQsnJ1uteyBvRCs8Q3jEUUqd4tV7mwZoCUl40j3M2dF8g473BfZ8HWtF95B8hEjrH3Q2MjD5cV6m7AX8VUOIeXQ0n_9fp7OTnAlxQ8JvPLnzGcoU79JGNpuwm1gBHm25h7KqMEbHmx8N14_c2T7YnJ3KgzFgP_gDOvjuH9_PToUI-tSo-tSfacM-pDwbeUUZaA"/>
+            <div class="image-card-overlay absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent flex flex-col justify-end p-4">
+            <div class="flex items-center justify-between">
+            <span class="font-label-md text-label-md text-white font-medium drop-shadow-md">Marcus Thorne</span>
+            <div class="flex gap-2">
+            <button class="w-10 h-10 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-white hover:bg-white hover:text-primary transition-colors static-action-btn">
+            <span class="material-symbols-outlined text-[20px]">favorite</span>
+            </button>
+            <button class="w-10 h-10 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-white hover:bg-white hover:text-primary transition-colors static-action-btn">
+            <span class="material-symbols-outlined text-[20px]">download</span>
+            </button>
+            </div>
+            </div>
+            </div>
+            </div>
+            </div>
+            <!-- Image Card 3 -->
+            <div class="masonry-item reveal-item reveal-active">
+            <div class="image-card relative rounded-xl overflow-hidden ambient-shadow-card bg-surface-container-low group cursor-pointer border border-outline-variant/10">
+            <img class="w-full h-auto object-cover block" data-alt="Abstract architectural photography focusing on the intersecting lines of a modern glass skyscraper against a clear blue sky. The composition is highly geometric and minimalist. The color palette relies on deep steel blues, reflective whites, and sharp shadows. The mood is corporate, clean, and aspirational." src="https://lh3.googleusercontent.com/aida-public/AB6AXuABWzMLn902nvPqFrDXcsUAJkghl2Qa2e05q_V53w0zBiIHNsOa-jOL3XpP83gVmfhrpTdUeEBrIdC6VHnG-T7byInbjvulv2QjZiy2K7qPvQVwATkOiXkMLnpvhkk1inphcVkOA7ocwLwCPjiCg9Rq8BObcIKPJWUI5CLE4cdpbn8WS_ddBrxInFSSq8ZJjSDLN_DND0w827OY9zsTk_EYBMCC7eteI1A5D359YGt2wRR8kgYOJi8HWA"/>
+            <div class="image-card-overlay absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent flex flex-col justify-end p-4">
+            <div class="flex items-center justify-between">
+            <span class="font-label-md text-label-md text-white font-medium drop-shadow-md">Sarah Jenkins</span>
+            <div class="flex gap-2">
+            <button class="w-10 h-10 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-white hover:bg-white hover:text-primary transition-colors static-action-btn">
+            <span class="material-symbols-outlined text-[20px]">favorite</span>
+            </button>
+            <button class="w-10 h-10 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-white hover:bg-white hover:text-primary transition-colors static-action-btn">
+            <span class="material-symbols-outlined text-[20px]">download</span>
+            </button>
+            </div>
+            </div>
+            </div>
+            </div>
+            </div>
+            <!-- Image Card 4 -->
+            <div class="masonry-item reveal-item reveal-active">
+            <div class="image-card relative rounded-xl overflow-hidden ambient-shadow-card bg-surface-container-low group cursor-pointer border border-outline-variant/10">
+            <img class="w-full h-[350px] object-cover block" data-alt="A portrait of an elderly artisan in a dimly lit, dusty workshop, lit by a single warm incandescent bulb overhead. The lighting creates deep, rich contrasts (chiaroscuro) highlighting the textures of their face and hands. The mood is intimate, historic, and deeply human, contrasting with sleek UI elements." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCuhGa9QeHjXa6VPJ83-3M0E4e_x_GMCLv6ul_KooNou1QLCPU_ihC3z84WZDTdzyDF7scEnezaEDGmzClbgCYUmQmHLAZjNnEnMwCUTWjPcqK9IRb1iBmRMKcKckpJT2Xe-Pniv6sbQh51bFutDwZYA2EwUMbWy5HI-f4-bddj4K27bWL6NTeCyem3hjFPpcuHfvYqiufmRk_ckf4j7f2YO8R_sfho322aULPFTZjh16FXTZkmPWQlhA"/>
+            <div class="image-card-overlay absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent flex flex-col justify-end p-4">
+            <div class="flex items-center justify-between">
+            <span class="font-label-md text-label-md text-white font-medium drop-shadow-md">David Chen</span>
+            <div class="flex gap-2">
+            <button class="w-10 h-10 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-white hover:bg-white hover:text-primary transition-colors static-action-btn">
+            <span class="material-symbols-outlined text-[20px]">favorite</span>
+            </button>
+            <button class="w-10 h-10 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-white hover:bg-white hover:text-primary transition-colors static-action-btn">
+            <span class="material-symbols-outlined text-[20px]">download</span>
+            </button>
+            </div>
+            </div>
+            </div>
+            </div>
+            </div>
+            `;
+            
+            // Add listeners to static demo buttons
+            document.querySelectorAll('.static-action-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    if(!isLoggedIn) {
+                        showToast('Please login to use this feature', 'error');
+                        loginModal.style.display = 'block';
+                        return;
+                    }
+                    if(btn.querySelector('.material-symbols-outlined').textContent.trim() === 'favorite') {
+                         showToast('Feature active only on search results in demo', 'info');
+                    } else {
+                         showToast('Feature active only on search results in demo', 'info');
+                    }
+                });
+            });
+            loadMoreContainer.style.display = 'none';
+        }
+        
+        // Initialize
+        renderInitialStaticContent();
+
+        // Login flow
+        loginBtn.addEventListener('click', () => {
+            loginModal.style.display = 'block';
+        });
+
+        window.onclick = function(event) {
+            if (event.target == loginModal) {
+                loginModal.style.display = "none";
+            }
+        }
+
+        submitLoginBtn.addEventListener('click', () => {
+            const email = emailInput.value.trim();
+            if (email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                isLoggedIn = true;
+                loginModal.style.display = 'none';
+                loginBtn.style.display = 'none';
+                logoutBtn.style.display = 'block';
+                profileBtn.style.display = 'block';
+                searchInput.placeholder = 'Search for high-resolution images...';
+                loginErrorMsg.classList.add('hidden');
+                showToast('Successfully logged in', 'success');
+            } else {
+                loginErrorMsg.classList.remove('hidden');
+            }
+        });
+
+        logoutBtn.addEventListener('click', () => {
+            isLoggedIn = false;
+            loginBtn.style.display = 'block';
+            logoutBtn.style.display = 'none';
+            profileBtn.style.display = 'none';
+            searchInput.placeholder = 'Search for high-resolution images... (Login required)';
+            emailInput.value = '';
+            if(currentView !== 'explore') {
+                exploreTab.click();
+            }
+            showToast('Logged out');
+        });
+
+        // Search flow
+        async function fetchImages(query, page) {
+            if (!isLoggedIn) {
+                showToast('Please login to search images.', 'error');
+                loginModal.style.display = 'block';
+                return null;
+            }
+
+            try {
+                const encodedQuery = encodeURIComponent(query);
+                const url = `https://api.unsplash.com/search/photos?query=${encodedQuery}&page=${page}&per_page=30&content_filter=high&client_id=${UNSPLASH_ACCESS_KEY}`;
+                
+                const response = await fetch(url);
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                
+                const data = await response.json();
+                return data.results;
+            } catch (error) {
+                console.error('Error fetching images:', error);
+                showToast('Error fetching images. Please try again later.', 'error');
+                return null;
+            }
+        }
+
+        // Action Handlers
+        window.toggleFavorite = function(imgId, authorName, imgUrl, downloadUrl, altText, btnElement) {
+            if(!isLoggedIn) {
+                showToast('Please login to save favorites', 'error');
+                loginModal.style.display = 'block';
+                return;
+            }
+
+            const isFavorited = favorites.some(fav => fav.id === imgId);
+            const icon = btnElement.querySelector('.material-symbols-outlined');
+
+            if (isFavorited) {
+                favorites = favorites.filter(fav => fav.id !== imgId);
+                icon.style.fontVariationSettings = "'FILL' 0";
+                icon.classList.remove('text-error');
+                showToast('Removed from favorites');
+            } else {
+                favorites.push({
+                    id: imgId,
+                    author: authorName,
+                    url: imgUrl,
+                    downloadUrl: downloadUrl,
+                    alt: altText
+                });
+                icon.style.fontVariationSettings = "'FILL' 1";
+                icon.classList.add('text-error');
+                showToast('Added to favorites', 'success');
+            }
+            
+            localStorage.setItem('imageAlchemyFavorites', JSON.stringify(favorites));
+            
+            if(currentView === 'favorites') {
+                renderFavorites();
+            }
+        };
+
+        window.downloadImageDirectly = async function(downloadUrl, filename, btnElement) {
+            if(!isLoggedIn) {
+                showToast('Please login to download images', 'error');
+                loginModal.style.display = 'block';
+                return;
+            }
+            
+            btnElement.classList.add('animate-pulse');
+            showToast('Starting download...');
+            
+            try {
+                // Fetch the image as a blob
+                const response = await fetch(downloadUrl);
+                const blob = await response.blob();
+                
+                // Create a temporary link to trigger download
+                const blobUrl = window.URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.style.display = 'none';
+                a.href = blobUrl;
+                a.download = filename || 'image-alchemy-download.jpg';
+                document.body.appendChild(a);
+                a.click();
+                
+                // Cleanup
+                window.URL.revokeObjectURL(blobUrl);
+                document.body.removeChild(a);
+                
+                showToast('Download complete', 'success');
+            } catch (error) {
+                console.error('Download failed:', error);
+                showToast('Download failed. Try again.', 'error');
+            } finally {
+                btnElement.classList.remove('animate-pulse');
+            }
+        };
+
+        function renderImageCard(img, isFavoriteView = false) {
+            const authorName = isFavoriteView ? img.author : (img.user?.name || 'Unknown Author');
+            const imgUrl = isFavoriteView ? img.url : img.urls.regular;
+            const downloadUrl = isFavoriteView ? img.downloadUrl : (img.urls.full || img.urls.regular);
+            const altText = isFavoriteView ? img.alt : (img.alt_description || 'Image');
+            const imgId = img.id;
+            
+            const isFavorited = favorites.some(fav => fav.id === imgId);
+            const heartFill = isFavorited ? "'FILL' 1" : "'FILL' 0";
+            const heartColor = isFavorited ? "text-error" : "";
+
+            return `
+            <div class="masonry-item reveal-item">
+                <div class="image-card relative rounded-xl overflow-hidden ambient-shadow-card bg-surface-container-low group cursor-pointer border border-outline-variant/10">
+                <img class="w-full h-auto object-cover block" alt="${altText}" src="${imgUrl}"/>
+                <div class="image-card-overlay absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent flex flex-col justify-end p-4">
+                    <div class="flex items-center justify-between">
+                    <span class="font-label-md text-label-md text-white font-medium drop-shadow-md">${authorName}</span>
+                    <div class="flex gap-2">
+                        <button onclick="toggleFavorite('${imgId}', '${authorName.replace(/'/g, "\\'")}', '${imgUrl}', '${downloadUrl}', '${altText.replace(/'/g, "\\'")}', this)" class="w-10 h-10 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-white hover:bg-white hover:text-primary transition-colors">
+                        <span class="material-symbols-outlined text-[20px] ${heartColor}" style="font-variation-settings: ${heartFill}; transition: font-variation-settings 0.2s">favorite</span>
+                        </button>
+                        <button onclick="downloadImageDirectly('${downloadUrl}', 'image-alchemy-${imgId}.jpg', this)" class="w-10 h-10 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-white hover:bg-white hover:text-primary transition-colors">
+                        <span class="material-symbols-outlined text-[20px]">download</span>
+                        </button>
+                    </div>
+                    </div>
+                </div>
+                </div>
+            </div>
+            `;
+        }
+
+        function renderImages(images, append = false) {
+            if (!append) {
+                galleryContainer.innerHTML = '';
+            }
+
+            if (images.length === 0 && !append) {
+                galleryContainer.innerHTML = '<p class="text-center w-full col-span-full text-secondary font-body-lg py-12">No images found for your search.</p>';
+                loadMoreContainer.style.display = 'none';
+                return;
+            }
+
+            images.forEach(img => {
+                const html = renderImageCard(img, false);
+                galleryContainer.insertAdjacentHTML('beforeend', html);
+            });
+            
+            observeRevealItems();
+            
+            // Force reveal for dynamically added items since they might already be in viewport
+            setTimeout(() => {
+                document.querySelectorAll('.reveal-item:not(.reveal-active)').forEach(item => {
+                    item.classList.add('reveal-active');
+                });
+            }, 100);
+
+            if (images.length > 0) {
+                loadMoreContainer.style.display = 'flex';
+            }
+        }
+        
+        function renderFavorites() {
+            galleryContainer.innerHTML = '';
+            
+            if (favorites.length === 0) {
+                galleryContainer.innerHTML = `
+                    <div class="text-center w-full col-span-full py-24 flex flex-col items-center">
+                        <span class="material-symbols-outlined text-[64px] text-outline mb-4">favorite_border</span>
+                        <p class="text-on-surface-variant font-body-lg">You haven't saved any favorites yet.</p>
+                        <button class="mt-6 font-label-md bg-primary text-white px-6 py-2 rounded-lg hover:bg-primary-container transition-colors shadow-sm" onclick="document.getElementById('explore-tab').click()">Go Explore</button>
+                    </div>`;
+                return;
+            }
+
+            favorites.forEach(img => {
+                const html = renderImageCard(img, true);
+                galleryContainer.insertAdjacentHTML('beforeend', html);
+            });
+            
+            observeRevealItems();
+            setTimeout(() => {
+                document.querySelectorAll('.reveal-item:not(.reveal-active)').forEach(item => {
+                    item.classList.add('reveal-active');
+                });
+            }, 100);
+        }
+
+        searchBtn.addEventListener('click', async () => {
+            const query = searchInput.value.trim();
+            if (query) {
+                searchBtn.disabled = true;
+                const originalText = searchBtn.textContent;
+                searchBtn.textContent = 'Searching...';
+
+                currentQuery = query;
+                currentPage = 1;
+                const images = await fetchImages(currentQuery, currentPage);
+                if (images !== null) {
+                    renderImages(images);
+                }
+
+                searchBtn.disabled = false;
+                searchBtn.textContent = originalText;
+            }
+        });
+
+        searchInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                searchBtn.click();
+            }
+        });
+
+        loadMoreBtn.addEventListener('click', async () => {
+            if (currentQuery) {
+                loadMoreBtn.disabled = true;
+                const originalHTML = loadMoreBtn.innerHTML;
+                loadMoreBtn.innerHTML = 'Loading... <span class="material-symbols-outlined animate-spin text-[20px]">sync</span>';
+
+                currentPage++;
+                const images = await fetchImages(currentQuery, currentPage);
+                if (images !== null) {
+                    if (images.length === 0) {
+                        showToast('No more images found.', 'info');
+                        loadMoreContainer.style.display = 'none';
+                    } else {
+                        renderImages(images, true);
+                    }
+                } else {
+                    currentPage--;
+                }
+
+                loadMoreBtn.disabled = false;
+                loadMoreBtn.innerHTML = originalHTML;
+            }
+        });
+    });
 </script>
-
-</body>
-</html>
+</body></html>
